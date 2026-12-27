@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2c">
+<title>قمت للفجر 🌙</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101b2c;
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 25px 15px;
+  color: #e8c77d;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.container {
+  padding: 15px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.card {
+  background: #1d2c43;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 18px 0;
+  box-shadow: 0 5px 15px #0003;
+}
+
+.time {
+  font-size: 38px;
+  color: #e8c77d;
+  margin: 15px;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin: 7px;
+  width: 90%;
+  font-size: 17px;
+  cursor: pointer;
+  background: #e8c77d;
+  color: #172238;
+  font-weight: bold;
+}
+
+button.secondary {
+  background: #31435c;
+  color: white;
+}
+
+input {
+  display: none;
+}
+
+.small {
+  color: #bdc9d8;
+  font-size: 14px;
+}
+
+#preview {
+  max-width: 100%;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+footer {
+  color: #aab6c7;
+  padding: 25px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🌙 قمت للفجر</header>
+
+<div class="container">
+
+<div class="card">
+  <h3>مرحباً بك في رفيق الفجر</h3>
+  <p class="small">ابدأ يومك بالصلاة والطمأنينة 🤍</p>
+  <p>الساعة الآن</p>
+  <div class="time" id="clock">00:00:00</div>
+  <p id="date"></p>
+</div>
+
+<div class="card">
+  <h3>🔔 منبه صلاة الفجر</h3>
+  <p>حدد وقت الفجر المحلي:</p>
+  <input type="time" id="fajrTime">
+  <button onclick="document.getElementById('fajrTime').click()">
+    اختيار وقت الفجر
+  </button>
+  <p id="selectedTime">لم يتم تحديد وقت الفجر</p>
+  <button onclick="enableAlarm()">تفعيل التذكير</button>
+  <p class="small" id="alarmStatus">المنبه غير مفعل</p>
+</div>
+
+<div class="card">
+  <h3>📸 هل قمت لصلاة الفجر؟</h3>
+  <p>الحمد لله الذي وفقك للاستيقاظ للصلاة</p>
+
+  <button onclick="document.getElementById('photo').click()">
+    📷 التقاط أو اختيار صورة
+  </button>
+
+  <input type="file" id="photo" accept="image/*" capture="environment">
+
+  <img id="preview" style="display:none">
+
+  <button onclick="sharePhoto()" class="secondary">
+    مشاركة مع الأصدقاء
+  </button>
+</div>
+
+<div class="card">
+  <h3>🌟 سجل الفجر</h3>
+  <div class="time" id="count">0</div>
+  <p>أيام وثّقت فيها استيقاظك</p>
+  <button onclick="confirmFajr()">الحمد لله، قمت للفجر</button>
+  <p id="message" class="small"></p>
+</div>
+
+</div>
+
+<footer>
+  اللهم أعنّا على ذكرك وشكرك وحسن عبادتك 🤍
+</footer>
+
+<script>
+const clock = document.getElementById("clock");
+
+function updateClock() {
+  const now = new Date();
+  clock.textContent = now.toLocaleTimeString("ar");
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("ar");
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+let fajrAlarm = null;
+let photoFile = null;
+
+const fajrInput = document.getElementById("fajrTime");
+
+fajrInput.addEventListener("change", function() {
+  document.getElementById("selectedTime").textContent =
+    "وقت الفجر: " + this.value;
+});
+
+async function enableAlarm() {
+  if (!fajrInput.value) {
+    alert("يرجى اختيار وقت الفجر أولاً");
+    return;
+  }
+
+  if ("Notification" in window) {
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      alert("يرجى السماح بالإشعارات من إعدادات المتصفح");
+      return;
+    }
+  } else {
+    alert("المتصفح لا يدعم الإشعارات");
+    return;
+  }
+
+  localStorage.setItem("fajrTime", fajrInput.value);
+  document.getElementById("alarmStatus").textContent =
+    "تم حفظ وقت التذكير. يجب إبقاء التطبيق مفتوحاً.";
+  checkAlarm();
+}
+
+function checkAlarm() {
+  clearInterval(fajrAlarm);
+
+  fajrAlarm = setInterval(() => {
+    const now = new Date();
+    const current =
+      String(now.getHours()).padStart(2, "0") + ":" +
+      String(now.getMinutes()).padStart(2, "0");
+
+    if (current === fajrInput.value &&
+        now.getSeconds() < 2) {
+      new Notification("🌙 قمت للفجر؟", {
+        body: "حان وقت صلاة الفجر. جعلها الله في ميزان حسناتك."
+      });
+    }
+  }, 1000);
+}
+
+const savedTime = localStorage.getItem("fajrTime");
+if (savedTime) fajrInput.value = savedTime;
+
+document.getElementById("photo").addEventListener("change", function(e) {
+  photoFile = e.target.files[0];
+
+  if (photoFile) {
+    const preview = document.getElementById("preview");
+    preview.src = URL.createObjectURL(photoFile);
+    preview.style.display = "block";
+  }
+});
+
+async function sharePhoto() {
+  if (!photoFile) {
+    alert("اختر صورة أولاً");
+    return;
+  }
+
+  try {
+    if (navigator.canShare &&
+        navigator.canShare({files:[photoFile]})) {
+      await navigator.share({
+        files:[photoFile],
+        title:"قمت لصلاة الفجر 🌙",
+        text:"الحمد لله الذي وفقني لصلاة الفجر 🤍"
+      });
+    } else {
+      alert("المشاركة المباشرة غير مدعومة. يمكنك حفظ الصورة ومشاركتها يدوياً.");
+    }
+  } catch(error) {
+    console.log(error);
+  }
+}
+
+function confirmFajr() {
+  const today = new Date().toLocaleDateString("en-CA");
+  let days = JSON.parse(localStorage.getItem("fajrDays") || "[]");
+
+  if (days.includes(today)) {
+    alert("لقد سجلت هذا اليوم بالفعل 🤍");
+    return;
+  }
+
+  days.push(today);
+  localStorage.setItem("fajrDays", JSON.stringify(days));
+  document.getElementById("count").textContent = days.length;
+  document.getElementById("message").textContent =
+    "ما شاء الله! تقبل الله منك 🤍";
+}
+
+document.getElementById("count").textContent =
+  JSON.parse(localStorage.getItem("fajrDays") || "[]").length;
+</script>
+
+</body>
+</html>
