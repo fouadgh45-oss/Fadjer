@@ -1,0 +1,6 @@
+{
+  "name": "قمت للفجر",
+  "description": "تطبيق إسلامي عصري للاستيقاظ لصلاة الفجر بمنبه تلقائي وحساب مواقيت الصلاة وسجل المحافظة على الفجر وتوثيق الاستيقاظ بالصور لمشاركتها مع الأصدقاء.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

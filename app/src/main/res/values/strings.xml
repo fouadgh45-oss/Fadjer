@@ -1,0 +1,104 @@
+<resources>
+    <string name="app_name">قمت للفجر</string>
+    <string name="app_tagline">رفيقك اليومي لصلاة الفجر</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_log">السجل</string>
+    <string name="nav_checkin">التوثيق</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Home -->
+    <string name="home_time_until_fajr">المتبقي على أذان الفجر</string>
+    <string name="home_next_fajr">موعد صلاة الفجر القادم</string>
+    <string name="home_tomorrow">غدًا</string>
+    <string name="home_today">اليوم</string>
+    <string name="home_alarm_active">المنبه مفعّل</string>
+    <string name="home_alarm_inactive">المنبه متوقف</string>
+    <string name="home_enable_alarm">تفعيل منبه الفجر</string>
+    <string name="home_disable_alarm">إيقاف منبه الفجر</string>
+    <string name="home_logged_days">أيام التوثيق</string>
+    <string name="home_current_streak">أيام متتالية</string>
+    <string name="home_quick_photo">التقاط صورة ومشاركتها</string>
+    <string name="home_test_reminder">معاينة تذكير الفجر</string>
+    <string name="home_today_prayers">مواقيت اليوم</string>
+    <string name="home_fajr_confirmed_today">تم توثيق استيقاظك اليوم، تقبّل الله منك</string>
+
+    <!-- Prayer names -->
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+
+    <!-- Check-in -->
+    <string name="checkin_notification_title">ما شاء الله! هل قمت لصلاة الفجر؟ 🌙</string>
+    <string name="checkin_notification_body">افتح لتأكيد استيقاظك والتقاط صورة مشجّعة لأصدقائك</string>
+    <string name="checkin_alarm_title">حان وقت صلاة الفجر</string>
+    <string name="checkin_alarm_body">الصلاة خير من النوم — توكّل على الله وانهض للصلاة</string>
+    <string name="checkin_pre_alarm_title">اقترب أذان الفجر</string>
+    <string name="checkin_confirm_button">الحمد لله، قمت للفجر</string>
+    <string name="checkin_confirmed_button">الحمد لله، تم التوثيق ✓</string>
+    <string name="checkin_take_photo">التقط صورة 📸</string>
+    <string name="checkin_pick_gallery">اختيار من المعرض</string>
+    <string name="checkin_share_group">مشاركة في القروب</string>
+    <string name="checkin_share_whatsapp">مشاركة عبر واتساب</string>
+    <string name="checkin_share_other">تطبيقات أخرى</string>
+    <string name="checkin_subtitle">نذكّرك بالتوثيق لتشجيع أصدقائك على الخير، لا للتفاخر أو الضغط.</string>
+    <string name="checkin_photo_placeholder">لا توجد صورة بعد — أضف لحظة الفجر الهادئة لمشاركتها</string>
+    <string name="checkin_camera_denied">يرجى السماح بالوصول إلى الكاميرا لالتقاط الصورة، أو يمكنك اختيار صورة من المعرض.</string>
+
+    <!-- Log & Badges -->
+    <string name="log_title">سجل المحافظة على الفجر</string>
+    <string name="log_weekly_stats">هذا الأسبوع</string>
+    <string name="log_monthly_stats">هذا الشهر</string>
+    <string name="log_best_streak">أطول سلسلة</string>
+    <string name="log_total_days">إجمالي الأيام</string>
+    <string name="log_badges_title">الأوسمة والشارات</string>
+    <string name="badge_week_title">أسبوع من صلاة الفجر</string>
+    <string name="badge_week_desc">المحافظة على صلاة الفجر 7 أيام متتالية</string>
+    <string name="badge_month_title">30 يومًا من الالتزام</string>
+    <string name="badge_month_desc">توثيق 30 يومًا من الاستيقاظ لصلاة الفجر</string>
+    <string name="badge_first_title">أول فجر مبارك</string>
+    <string name="badge_first_desc">توثيق أول استيقاظ لك عبر التطبيق</string>
+    <string name="badge_shared_title">صُحبة الخير</string>
+    <string name="badge_shared_desc">مشاركة صورة فجر لتشجيع الأصدقاء</string>
+    <string name="log_empty_hint">اضغط على أي يوم في التقويم لتوثيق أو مراجعة استيقاظك</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_section_prayer">مواقيت الصلاة والموقع</string>
+    <string name="settings_section_alarm">المنبه والتذكير</string>
+    <string name="settings_section_app">الإشعارات والمظهر</string>
+    <string name="settings_calculation_method">طريقة حساب المواقيت</string>
+    <string name="settings_location">الموقع الجغرافي</string>
+    <string name="settings_detect_location">تحديد تلقائي عبر GPS</string>
+    <string name="settings_choose_city">اختيار مدينة</string>
+    <string name="settings_alarm_sound">صوت المنبه</string>
+    <string name="settings_preview_sound">تجربة الصوت</string>
+    <string name="settings_system_ringtone">اختيار نغمة من الجهاز</string>
+    <string name="settings_pre_alarm">تنبيه إضافي قبل الفجر</string>
+    <string name="settings_active_days">أيام عمل المنبه</string>
+    <string name="settings_all_days">كل الأيام</string>
+    <string name="settings_reminder_delay">وقت التذكير بالتصوير بعد الفجر</string>
+    <string name="settings_notifications">تفعيل الإشعارات</string>
+    <string name="settings_dark_mode">الوضع الليلي</string>
+    <string name="settings_exact_alarm_note">لضمان إطلاق المنبه في وقته الدقيق بالخلفية، يمكنك تفعيل إذن المنبهات الدقيقة من إعدادات النظام.</string>
+    <string name="settings_open_exact_alarm">ضبط إذن المنبهات</string>
+    <string name="settings_local_storage_note">تُحفظ جميع سجلاتك محليًا على جهازك بخصوصية تامة.</string>
+
+    <!-- Notification Channels -->
+    <string name="channel_fajr_alarm_name">منبه صلاة الفجر</string>
+    <string name="channel_fajr_alarm_desc">تنبيهات أذان الفجر والتنبيه المبكر قبل الفجر</string>
+    <string name="channel_fajr_reminder_name">تذكير توثيق الفجر</string>
+    <string name="channel_fajr_reminder_desc">تذكير لطيف لتوثيق الاستيقاظ ومشاركته مع الأصدقاء</string>
+
+    <!-- Accessibility -->
+    <string name="cd_app_hero">صورة الفجر الهادئة</string>
+    <string name="cd_dawn_glow">إشراقة الفجر الهادئة</string>
+    <string name="cd_checkin_image">صورة توثيق الفجر</string>
+    <string name="cd_prev_month">الشهر السابق</string>
+    <string name="cd_next_month">الشهر التالي</string>
+    <string name="cd_close">إغلاق</string>
+</resources>
